@@ -12,12 +12,32 @@ def analyze_message(text):
     for word in urgent_words:
         if word.lower() in clean_words:
             detected.append(word)
-    return detected        
+    return detected  
+
+def find_links(text):
+    link_clues = ["www", ".com", ".in", ".edu", ".net","https", "http", "ftp"]
+    text = text.lower()
+    words=(text.split())
+
+    links=[]
+
+    for word in words:
+        for clues in link_clues:
+            if clues in word:
+                links.append(word)
+                break
+    return links
 
 message=input("Enter your message:")
 result=analyze_message(message)
+links = find_links(message)
 
 if result:
     print("Warning Detected.", result)
 else:
     print("No Warning Detected")
+
+if links:
+    print("Links Found",links)
+else:
+    print("Not found")
