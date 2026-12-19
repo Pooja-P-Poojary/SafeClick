@@ -28,16 +28,17 @@ def find_links(text):
                 break
     return links
 
-message=input("Enter your message:")
-result=analyze_message(message)
-links = find_links(message)
+if __name__=="__main__":
+    message=input("Enter your message:")
+    result=analyze_message(message)
+    links = find_links(message)
 
-if result:
-    print("Warning Detected.", result)
-else:
-    print("No Warning Detected")
+    if result:
+        print("Warning Detected.", result)
+    else:
+        print("No Warning Detected")
 
-if links:
-    print("Links Found",links)
-else:
-    print("Not found")
+    if links:
+        print("Links Found",links)
+    else:
+        print("Not found")
