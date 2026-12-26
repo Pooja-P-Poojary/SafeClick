@@ -1,7 +1,7 @@
 import joblib
 
-model=joblib.load("models/spam_model.joblib")
-vec=joblib.load("models/vectorizer.joblib")
+model=joblib.load("models/spam_model_v2.joblib")
+vec=joblib.load("models/vectorizer_v2.joblib")
 
 text="Dear Customer, your SBI Account will be blocked today. Update KYC now at bit.ly/sbi-kyc"
 numbers=vec.transform([text])
