@@ -12,6 +12,28 @@ def home():
 def hello(name: str):
     return{"greeting":"Hi"+name}
 
+def get_risk_level(spam_probability,warnings,links):
+    if spam_probability>=0.80:
+        return "high"
+    elif spam_probability>=0.50 or warnings or links:
+        return "medium"
+    else: 
+        return "low"
+
+def get_reasons(spam_probability,warnings,links):
+    reasons =[]
+    if warnings:
+        reasons.append("Uses urgent words or sensitive words")
+    if links:
+        reasons.append("Contains a link")
+    if spam_probability>=0.5:
+        reasons.append("The wprding is similar to scam messages that the model has learned from")
+    if not reasons:
+        reasons.append("No obvious warning signs found. This does not guarantee the message is safe.")
+    
+    return reasons
+    
+
 @app.get("/analyze")
 def analyze(message: str):
     warnings=analyze_message(message)
@@ -20,8 +42,11 @@ def analyze(message: str):
     numbers=vec.transform([message])
     probabilities=model.predict_proba(numbers)
     spam_probability=probabilities[0][1]
+    risk= get_risk_level(spam_probability,warnings,links)
+    reasons=get_reasons(spam_probability, warnings,links)
 
-    return{"warnings":warnings, "links":links, "spam_probability": round(float(spam_probability),2)}
+    return{"warnings":warnings, "links":links, "spam_probability": round(float(spam_probability),2),
+     "risk":risk, "reasons":reasons}
 
 MODEL_DIR = Path(__file__).parent.parent/"models"
 model=joblib.load(MODEL_DIR/"spam_model_v2.joblib")
