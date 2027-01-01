@@ -2,8 +2,15 @@ from app.analyzers.analyzer_v2 import analyze_message, find_links
 from fastapi import FastAPI
 import joblib
 from pathlib import Path 
+from fastapi.middleware.cors import CORSMiddleware
 
 app =FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 @app.get("/")
 def home():
     return{"message":"Hello from SafeClick"}
@@ -27,7 +34,7 @@ def get_reasons(spam_probability,warnings,links):
     if links:
         reasons.append("Contains a link")
     if spam_probability>=0.5:
-        reasons.append("The wprding is similar to scam messages that the model has learned from")
+        reasons.append("The wording is similar to scam messages that the model has learned from")
     if not reasons:
         reasons.append("No obvious warning signs found. This does not guarantee the message is safe.")
     
